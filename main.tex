@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+    
+    % Logo de la universidad (opcional, si tienes una imagen llamada logo.png)
+    % \includegraphics[width=0.4\textwidth]{logo.png}\par\vspace{1cm}
+    
+    {\scshape\LARGE U-tad \par}
+    \vspace{0.3cm}
+    {\scshape\Large Centro Universitario de Tecnología y Arte Digital \par}
+    \vspace{1.5cm}
+    
+    {\Large Doble Grado de MAIS \par}
+    \vspace{0.5cm}
+    {\large Visualización de Datos \par}
+    \vspace{0.5cm}
+    {\large Curso 2025-2026 \par}
+    \vspace{2.5cm}
+    
+    \rule{\linewidth}{0.5mm} \\[0.4cm]
+    {\huge\bfseries Proyecto de Python:\par}
+    \vspace{0.4cm}
+    {\Large\bfseries Análisis y Visualización de Datos Turísticos\par}
+    \rule{\linewidth}{0.5mm} \\[3cm]
+    
+    \vfill
+    
+    \begin{flushright}
+        {\large \textbf{Presentado por:} \par}
+        \vspace{0.2cm}
+        {\Large Antonio Cabrera Landín \par}
+    \end{flushright}
+    
+    \vspace{2cm}
+    {\large \today \par} % Puedes cambiar \today por la fecha exacta de entrega
+\end{titlepage}
+\section{Introducción}
+Este proyecto se centra en el análisis y la visualización de datos procedentes del Instituto Nacional de Estadística (INE) relativos al gasto turístico en España \cite{ine_gasto_ccaa, ine_gasto_pais}. Se han integrado diversas fuentes y formatos (CSV, PC-Axis y GeoJSON \cite{geojson_spain}) para construir un relato coherente sobre la situación actual del sector.
+
+\section{Preguntas de Investigación}
+Para guiar el análisis, se han planteado las siguientes tres cuestiones fundamentales:
+\begin{enumerate}
+    \item \textbf{Identificación de declive regional:} ¿Qué comunidades autónomas presentan signos de estancamiento o retroceso en su industria turística?
+    \item \textbf{Perfil del visitante:} ¿Cuál es el perfil del turista prototípico que visita España?
+    \item \textbf{Anomalías estacionales:} ¿Qué regiones presentan picos de tráfico fuera de la temporada alta tradicional?
+\end{enumerate}
+\pagebreak
+\section{Análisis y Visualizaciones}
+
+\subsection{Dinámica Territorial y Estancamiento}
+Al analizar la variación porcentual del gasto en los últimos siete años (evitando el sesgo de la pandemia), se observa que, aunque no existe un declive absoluto, Cataluña muestra un crecimiento significativamente menor (35\%) en comparación con el resto de las comunidades analizadas, que oscilan entre el 53\% y el 93\%. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figuras/mapa_ccaa.png} 
+    \caption{Mapa de varianza del gasto turístico por CCAA en los últimos 7 años.}
+\end{figure}
+
+\pagebreak
+
+\subsection{El Turista Prototípico}
+El análisis multivariante permite concluir que el mercado británico sigue siendo el principal motor del gasto. El turista medio se caracteriza por estancias de aproximadamente una semana durante los meses de julio y agosto, con un desembolso por viaje que se sitúa en el rango de los 1.000 a 1.200 euros.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figuras/dashboard_turista.png}
+    \caption{Dashboard interactivo: Mercados de origen, temporalidad y distribución de gasto.}
+\end{figure}
+
+\pagebreak
+
+\subsection{Estacionalidad Inversa en Canarias}
+El estudio de la estacionalidad mediante mapas de calor revela que Canarias rompe la tendencia nacional. Mientras el resto de España se concentra en verano, las islas alcanzan su máximo gasto entre noviembre y marzo, impulsadas por el turismo de invierno europeo y las festividades de Carnaval.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figuras/heatmap_estacionalidad.png}
+    \caption{Análisis de estacionalidad: Gasto medio mensual por CCAA.}
+\end{figure}
+
+\section{Declaración de uso de IA}
+Se declara que se ha utilizado asistencia de modelos de lenguaje (IA) exclusivamente para labores de estructuración de la memoria, corrección de faltas ortográficas y generación del código de formato LaTeX. Todo el procesamiento de datos, la lógica del código en Python y las conclusiones analíticas son autoría propia del estudiante.
+
+\section{Conclusiones}
+El análisis demuestra que España mantiene una industria turística robusta pero heterogénea. Mientras regiones como Madrid o Canarias muestran un dinamismo notable, Cataluña requiere atención debido a la pérdida de ciertos perfiles de visitantes (como el mercado ruso) y cambios en la oferta de alojamiento \cite{vozpopuli_cataluna, confidencial_cataluna, debate_cataluna}.
+
+\section{Tablas de Cumplimiento}
+
+\begin{table}[H]
+\centering
+\caption{Resumen de Visualizaciones y Librerías}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Pregunta} & \textbf{Imagen} & \textbf{Tipo de Gráfico} & \textbf{Librería} \\ \midrule
+Pregunta 1 & Imagen 1 & Mapa Coroplético & Matplotlib / Geopandas \\
+Pregunta 2 & Imagen 2 & Dashboard (Barras/Líneas) & Plotly \\
+Pregunta 3 & Imagen 3 & Mapa de calor (Heatmap) & Seaborn \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Lista de Entregables}
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Elemento} & \textbf{Estado} \\ \midrule
+Código .ipynb / .py & Hecho \\
+Memoria PDF (Capturas, IA, Bibliografía) & Hecho \\
+Enlace a vídeo explicativo & Hecho \\
+Archivos de datos (CSV / PX) & Hecho \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{bibliografia}
+
+\end{document}
